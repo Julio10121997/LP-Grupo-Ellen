@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo Ellen - Agência Digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <img src="logo.png" alt="Logo Grupo Ellen" />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-container">
+      <div class="hero-image">
+        <img src="https://i.imgur.com/AcQhRyN.png" alt="Pessoa feliz no computador">
+      </div>
+      <div class="hero-form">
+        <h1>Seu negócio na internet de forma profissional</h1>
+        <form id="formulario">
+          <input type="text" name="nome" placeholder="Seu nome" required>
+          <input type="text" name="whatsapp" placeholder="WhatsApp" required>
+          <input type="text" name="negocio" placeholder="Nome do negócio">
+          <select name="servico">
+            <option value="Site">Criação de Site</option>
+            <option value="Trafego">Tráfego Pago</option>
+            <option value="Google">Google Meu Negócio</option>
+          </select>
+          <button type="submit">Quero ser atendido</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicos">
+    <div class="container">
+      <h2>Nossos Serviços</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Criação de Sites</h3>
+          <p>Sites modernos, rápidos e pensados para vender.</p>
+        </div>
+        <div class="card">
+          <h3>Tráfego Pago</h3>
+          <p>Anúncios no Google e Instagram para atrair clientes todos os dias.</p>
+        </div>
+        <div class="card">
+          <h3>Google Meu Negócio</h3>
+          <p>Coloque ou otimize seu negócio no Google com avaliações reais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre">
+    <div class="container">
+      <h2>Sobre a Grupo Ellen</h2>
+      <p>Somos uma agência que nasceu para ajudar pequenas empresas a crescerem usando o poder da internet. Nosso compromisso é gerar resultado, não enrolação.</p>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="container">
+      <h2>Vamos colocar seu negócio no digital?</h2>
+      <p>Preencha o formulário e fale com a gente agora mesmo.</p>
+      <a class="whatsapp-button" href="#formulario">Solicitar atendimento</a>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('formulario').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = this.nome.value;
+      const zap = this.whatsapp.value;
+      const negocio = this.negocio.value;
+      const servico = this.servico.value;
+      const msg = `Olá! Me chamo ${nome}, tenho um negócio chamado ${negocio}, e estou interessado(a) no serviço de ${servico}. Meu WhatsApp é ${zap}`;
+      const link = `https://wa.me/5519999788495?text=${encodeURIComponent(msg)}`;
+      window.open(link, '_blank');
+    });
+  </script>
+</body>
+</html>
